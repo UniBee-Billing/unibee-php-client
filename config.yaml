@@ -1,8 +1,9 @@
 generatorName: php
 library: guzzle
-outputDir: generated
 additionalProperties:
-  # Where generated classes live after we copy them into src/OpenAPI
+  # Generate directly into src/OpenAPI (no intermediate lib/ folder)
+  srcBasePath: src/OpenAPI
+
   invokerPackage: UniBee\\OpenAPI
   apiPackage: UniBee\\OpenAPI\\Api
   modelPackage: UniBee\\OpenAPI\\Model
