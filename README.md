@@ -46,24 +46,57 @@ $checkoutApi = new CheckoutSetupApi($basePath);
 $checkoutApi->setDefaultHeaders(['Authorization' => $apiKey]);
 ```
 
+## UniBee client configuration (PHP)
+
+### Authentication
+
+Use your **Merchant API Key** from the UniBee Dashboard and pass it as the `Authorization` header:
+
+```php
+$api->setDefaultHeaders(['Authorization' => $apiKey]);
+```
+
+### Base URL / Environments
+
+Set the API base URL in the constructor:
+
+```php
+$api = new SubscriptionApi('https://api.unibee.top');
+```
+
+### Timeout
+
+You can set a request timeout (seconds):
+
+```php
+$api->setTimeout(30);
+```
+
+### Error handling
+
+All non-2xx responses throw `UniBee\Exception\HttpError`:
+
+```php
+<?php
+
+use UniBee\Api\InvoiceApi;
+use UniBee\Exception\HttpError;
+
+$api = new InvoiceApi('https://api.unibee.top');
+$api->setDefaultHeaders(['Authorization' => $apiKey]);
+
+try {
+    $res = $api->merchantInvoiceDetailGet('your_invoice_id');
+    var_dump($res->body);
+} catch (HttpError $e) {
+    echo "HTTP status: {$e->statusCode}\n";
+    var_dump($e->body);
+}
+```
+
 ### Examples
 
 See `examples/`.
-
-## OpenAPI generated client
-
-This repo includes generated API + models under:
-
-- `UniBee\\OpenAPI\\Api\\*`
-- `UniBee\\OpenAPI\\Model\\*`
-
-Regenerate with one command:
-
-```bash
-./generate.sh
-```
-
-See [GENERATING.md](GENERATING.md) for details.
 
 ## Development
 
