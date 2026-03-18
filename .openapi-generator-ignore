@@ -1,0 +1,15 @@
+# Keep the repo clean; we only vendor Api/ + Model/ into src/OpenAPI.
+generated/.openapi-generator/
+generated/docs/
+generated/test/
+generated/README.md
+generated/composer.json
+generated/composer.lock
+generated/phpunit.xml.dist
+generated/docker/
+generated/git_push.sh
+generated/.gitignore
+generated/.travis.yml
+generated/.php_cs
+generated/.php_cs.dist
+

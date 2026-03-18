@@ -5,7 +5,7 @@ This repository is a Composer library.
 ## Install dependencies
 
 ```bash
-composer install
+./bootstrap.sh
 ```
 
 ## Run tests

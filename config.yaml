@@ -1,0 +1,18 @@
+generatorName: php
+library: guzzle
+outputDir: generated
+additionalProperties:
+  # Where generated classes live after we copy them into src/OpenAPI
+  invokerPackage: UniBee\\OpenAPI
+  apiPackage: UniBee\\OpenAPI\\Api
+  modelPackage: UniBee\\OpenAPI\\Model
+
+  # Composer metadata (for generated templates; we keep our own composer.json)
+  composerPackageName: unibee/unibee
+  composerVendorName: unibee
+  composerProjectName: unibee
+
+  # Keep output small/clean
+  hideGenerationTimestamp: true
+  phpVersion: "8.1"
+

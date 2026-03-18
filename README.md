@@ -175,7 +175,7 @@ try {
 Bootstrap:
 
 ```bash
-composer install
+./bootstrap.sh
 ```
 
 Run tests:
@@ -183,6 +183,17 @@ Run tests:
 ```bash
 composer test
 ```
+
+## Generating the client
+
+This repo supports OpenAPI Generator-based regeneration (similar to the UniBee Java SDK).
+
+```bash
+export UNIBEE_OPENAPI_URL="https://<your-host>/openapi.json"
+./generate.sh
+```
+
+See [GENERATING.md](GENERATING.md) for details.
 
 ## License
 

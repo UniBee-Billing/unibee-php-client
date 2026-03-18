@@ -13,7 +13,8 @@
   },
   "autoload": {
     "psr-4": {
-      "UniBee\\": "src/"
+      "UniBee\\": "src/",
+      "UniBee\\OpenAPI\\": "src/OpenAPI/"
     }
   },
   "autoload-dev": {
@@ -22,7 +23,8 @@
     }
   },
   "scripts": {
-    "test": "phpunit"
+    "test": "phpunit",
+    "generate": "bash ./generate.sh"
   },
   "minimum-stability": "stable",
   "prefer-stable": true

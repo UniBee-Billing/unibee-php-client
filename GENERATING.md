@@ -1,18 +1,41 @@
 # Generating / Updating the SDK
 
-This SDK is designed to be compatible with UniBee's API surface and follow the same API class naming as the official Node.js SDK.
+This repository supports **OpenAPI Generator**-based regeneration similar to the official UniBee Java SDK repo: [unibee-java-client](https://github.com/UniBee-Billing/unibee-java-client).
 
-If you maintain an OpenAPI spec internally, the recommended long-term approach is:
+## What gets generated
 
-- generate the `Api/*` and `Model/*` layers from OpenAPI
-- keep the lightweight runtime (`Http/*`, `Exception/*`) maintained manually
+- Generated API + models are synced into:
+  - `src/OpenAPI/Api`
+  - `src/OpenAPI/Model`
 
-## Suggested approach (OpenAPI Generator)
+The lightweight runtime in `src/Http` and `src/Exception` is maintained manually.
 
-1. Export UniBee OpenAPI spec to `openapi.yaml`
-2. Generate a PHP client
-3. Replace the generated runtime with `src/Http` and `src/Exception` (or adapt generator templates)
-4. Keep method names aligned with Node SDK for a consistent developer experience
+## One-command generation
 
-This repo currently ships a hand-written core subset of the API (subscriptions, invoices, plans, checkout setup) plus a `request()` escape hatch for endpoints not wrapped yet.
+1. Bootstrap dependencies:
+
+```bash
+./bootstrap.sh
+```
+
+2. Provide your OpenAPI spec URL and generate:
+
+```bash
+export UNIBEE_OPENAPI_URL="https://<your-host>/openapi.json"
+./generate.sh
+```
+
+After generation, `composer dump-autoload` is executed automatically.
+
+## Configuration files
+
+- `config.yaml`: OpenAPI Generator config for PHP (guzzle library)
+- `openapitools.json`: generator version pin
+- `.openapi-generator-ignore`: ignores non-essential generated artifacts
+
+## Notes
+
+- If you have `openapi-generator-cli` installed locally, `generate.sh` uses it.
+- Otherwise, if Docker is available, `generate.sh` runs `openapitools/openapi-generator-cli:<version>` automatically.
+
 
