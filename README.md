@@ -97,22 +97,3 @@ try {
 ### Examples
 
 See `examples/`.
-
-## Development
-
-Bootstrap:
-
-```bash
-./bootstrap.sh
-```
-
-Run tests:
-
-```bash
-composer test
-```
-
-## License
-
-MIT. See [LICENSE](LICENSE).
-
