@@ -1,6 +1,9 @@
 /vendor/
 /.phpunit.cache/
 /.phpunit.result.cache
+/.openapi-generator/
+/generated/
+/openapi.json
 /.idea/
 /.vscode/
 .DS_Store

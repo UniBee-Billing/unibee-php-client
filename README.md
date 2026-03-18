@@ -189,11 +189,17 @@ composer test
 This repo supports OpenAPI Generator-based regeneration (similar to the UniBee Java SDK).
 
 ```bash
-export UNIBEE_OPENAPI_URL="https://<your-host>/openapi.json"
 ./generate.sh
 ```
 
 See [GENERATING.md](GENERATING.md) for details.
+
+### Generated API namespace
+
+After running `./generate.sh`, the generated classes are available under:
+
+- `UniBee\\OpenAPI\\Api\\*`
+- `UniBee\\OpenAPI\\Model\\*`
 
 ## License
 

@@ -3,17 +3,14 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-OPENAPI_URL="${UNIBEE_OPENAPI_URL:-}"
+DEFAULT_SPEC_URL="https://api.unibee.top/api.sdk.generator.json?hideSecurity=true"
+
+# Keep compatibility with older env var names, but prefer UNIBEE_SPEC_URL (same as Java SDK).
+OPENAPI_URL="${UNIBEE_SPEC_URL:-${UNIBEE_OPENAPI_URL:-$DEFAULT_SPEC_URL}}"
+
 OPENAPI_FILE="${UNIBEE_OPENAPI_FILE:-"$ROOT_DIR/openapi.json"}"
 GEN_DIR="${UNIBEE_GEN_DIR:-"$ROOT_DIR/generated"}"
 CFG_FILE="${UNIBEE_OPENAPI_CONFIG:-"$ROOT_DIR/config.yaml"}"
-
-if [[ -z "$OPENAPI_URL" ]]; then
-  echo "UNIBEE_OPENAPI_URL is required."
-  echo "Example:"
-  echo "  export UNIBEE_OPENAPI_URL=\"https://<your-host>/openapi.json\""
-  exit 2
-fi
 
 if [[ ! -f "$CFG_FILE" ]]; then
   echo "Config file not found: $CFG_FILE"
@@ -35,6 +32,24 @@ run_generator() {
     return 0
   fi
 
+  if command -v java >/dev/null 2>&1; then
+    local version jar_dir jar_name jar_path jar_url
+    version="$(php -r 'echo json_decode(file_get_contents("openapitools.json"), true)["generator-cli"]["version"] ?? "7.8.0";')"
+    jar_dir="$ROOT_DIR/.openapi-generator"
+    jar_name="openapi-generator-cli-${version}.jar"
+    jar_path="${jar_dir}/${jar_name}"
+    jar_url="https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/${version}/${jar_name}"
+
+    mkdir -p "$jar_dir"
+    if [[ ! -f "$jar_path" ]]; then
+      echo "Downloading OpenAPI Generator CLI JAR (${version})..."
+      curl -fsSL --connect-timeout 30 --max-time 120 -o "$jar_path" "$jar_url" || { rm -f "$jar_path"; exit 2; }
+    fi
+
+    java -jar "$jar_path" generate -i "$input" -c "$config" -o "$out"
+    return 0
+  fi
+
   if command -v docker >/dev/null 2>&1; then
     local version
     version="$(php -r 'echo json_decode(file_get_contents("openapitools.json"), true)["generator-cli"]["version"] ?? "7.8.0";')"
@@ -45,8 +60,8 @@ run_generator() {
     return 0
   fi
 
-  echo "Neither 'openapi-generator-cli' nor 'docker' is available."
-  echo "Install one of them, then re-run ./generate.sh"
+  echo "No generator runtime available."
+  echo "Install one of: openapi-generator-cli, Java, or Docker. Then re-run ./generate.sh"
   exit 2
 }
 

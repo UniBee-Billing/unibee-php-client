@@ -18,14 +18,25 @@ The lightweight runtime in `src/Http` and `src/Exception` is maintained manually
 ./bootstrap.sh
 ```
 
-2. Provide your OpenAPI spec URL and generate:
+2. Generate:
 
 ```bash
-export UNIBEE_OPENAPI_URL="https://<your-host>/openapi.json"
 ./generate.sh
 ```
 
 After generation, `composer dump-autoload` is executed automatically.
+
+### Custom spec URL (optional)
+
+By default, `generate.sh` uses the same spec URL as the UniBee Java SDK:
+
+- `https://api.unibee.top/api.sdk.generator.json?hideSecurity=true`
+
+To override:
+
+```bash
+UNIBEE_SPEC_URL="https://your-api.example.com/api.sdk.generator.json?hideSecurity=true" ./generate.sh
+```
 
 ## Configuration files
 
@@ -36,6 +47,7 @@ After generation, `composer dump-autoload` is executed automatically.
 ## Notes
 
 - If you have `openapi-generator-cli` installed locally, `generate.sh` uses it.
-- Otherwise, if Docker is available, `generate.sh` runs `openapitools/openapi-generator-cli:<version>` automatically.
+- Otherwise it falls back to Java (downloads the OpenAPI Generator CLI JAR automatically).
+- If Java is not available but Docker is, `generate.sh` runs `openapitools/openapi-generator-cli:<version>` automatically.
 
 
